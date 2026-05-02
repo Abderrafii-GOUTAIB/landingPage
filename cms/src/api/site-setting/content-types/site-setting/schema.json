@@ -1,0 +1,47 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Settings",
+    "description": "Global settings: topbar text, WhatsApp number, brand name"
+  },
+  "options": { "draftAndPublish": false },
+  "pluginsOptions": {},
+  "attributes": {
+    "topbarText": {
+      "type": "string",
+      "default": "توصيل مجاني فوق"
+    },
+    "topbarEdition": {
+      "type": "string",
+      "default": "Édition Limitée 01"
+    },
+    "whatsappNumber": {
+      "type": "string",
+      "default": "",
+      "description": "International format without +, e.g. 212600000000"
+    },
+    "brandName": {
+      "type": "string",
+      "default": "Lumière"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"],
+      "description": "Brand logo — replaces the text name in the nav when uploaded"
+    },
+    "instagramUrl": {
+      "type": "string"
+    },
+    "tiktokUrl": {
+      "type": "string"
+    },
+    "facebookUrl": {
+      "type": "string"
+    }
+  }
+}

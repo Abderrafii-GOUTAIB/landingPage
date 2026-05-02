@@ -1,26 +1,123 @@
+/* ─── Google Fonts — must precede all other rules ─── */
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── Tailwind v4 theme tokens ─── */
+@theme {
+  /* Brand colors */
+  --color-brand-pink-bar:   #f7d7d9;
+  --color-brand-pink-soft:  #fbe5e7;
+  --color-brand-pink-mid:   #f4b9bd;
+  --color-brand-pink-deep:  #e89aa0;
+  --color-brand-pink-blush: #f9ecee;
+
+  /* Backgrounds */
+  --color-brand-bg:         #ffffff;
+  --color-brand-bg-cream:   #faf6f3;
+
+  /* Ink / text */
+  --color-brand-ink:        #0e0e0e;
+  --color-brand-ink-2:      #4a4644;
+  --color-brand-ink-3:      #8a8281;
+
+  /* Lines */
+  --color-brand-line:       #e8e2e0;
+  --color-brand-line-2:     #f0dcde;
+
+  /* Accent */
+  --color-brand-accent:     #d97a82;
+  --color-brand-rose:       #b85661;
+  --color-brand-gold:       #c9a96a;
+
+  /* Functional */
+  --color-brand-whatsapp:   #25d366;
+  --color-brand-whatsapp-2: #1ebe57;
+  --color-brand-price:      #d83a52;
+
+  /* Typography */
+  --font-sans:    "Cairo", "Inter", system-ui, sans-serif;
+  --font-serif:   "Cormorant Garamond", Georgia, serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--color-brand-bg);
+  color: var(--color-brand-ink);
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-pink-mid);
+  border-radius: 9999px;
+}
+
+/* ─── Marquee animation ─── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-inner {
+  animation: marquee 42s linear infinite;
+}
+
+/* ─── WhatsApp pulse ─── */
+@keyframes wa-pulse {
+  0%,100% {
+    box-shadow: 0 12px 24px rgba(37,211,102,.45), 0 0 0 0 rgba(37,211,102,.5);
+  }
+  50% {
+    box-shadow: 0 12px 24px rgba(37,211,102,.45), 0 0 0 16px rgba(37,211,102,0);
+  }
+}
+.wa-pulse {
+  animation: wa-pulse 2.4s ease-in-out infinite;
+}
+
+/* ─── Blink ─── */
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: .3; }
+}
+.animate-blink {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+/* ─── Reels scroll snap ─── */
+.reels-rail {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.reels-rail::-webkit-scrollbar {
+  display: none;
+}
+.reel-snap {
+  scroll-snap-align: start;
 }

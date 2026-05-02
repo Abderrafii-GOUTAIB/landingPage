@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "reels",
+  "info": {
+    "singularName": "reel",
+    "pluralName": "reels",
+    "displayName": "Reel",
+    "description": "Video testimonial reels shown in the carousel"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginsOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Customer name + city, e.g. سارة · Casablanca"
+    },
+    "badge": {
+      "type": "string",
+      "required": true,
+      "description": "Badge label, e.g. قبل / بعد"
+    },
+    "duration": {
+      "type": "string",
+      "default": "0:30",
+      "description": "Video duration string, e.g. 0:24"
+    },
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["videos"]
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}
