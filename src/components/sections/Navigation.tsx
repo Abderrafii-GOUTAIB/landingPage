@@ -1,60 +1,66 @@
 "use client";
 
 import Image from "next/image";
-import { NAV_LINKS } from "@/lib/constants";
+import Link from "next/link";
 import { strapiMediaUrl } from "@/lib/strapi";
 import type { StrapiSiteSetting } from "@/lib/strapi-types";
-import Link from "next/link";
 
 interface NavigationProps {
   data?: StrapiSiteSetting | null;
 }
 
 export default function Navigation({ data }: Readonly<NavigationProps>) {
-  const brandName = data?.brandName ?? "Lumière";
-  const logoUrl = data?.logo ? strapiMediaUrl(data.logo.url) : null;
-  const logoAlt = data?.logo?.alternativeText ?? brandName;
+  const brandName = data?.brandName ?? "Liomet lenses";
+  const logoUrl   = data?.logo ? strapiMediaUrl(data.logo.url) : "/uploads/Liomet_Lenses_340ea0d783.avif";
+  const logoAlt   = data?.logo?.alternativeText ?? brandName;
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-line">
-      <div className="max-w-7xl mx-auto px-8 sm:px-5">
-        <div className="flex items-center justify-between h-19.5">
-          {/* Left nav links — hidden on mobile */}
-          <div className="hidden md:flex gap-7 text-[13px] text-brand-ink-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="hover:text-brand-ink transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+    <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-24 sm:h-28">
 
-          {/* Brand — centered */}
-          <Link href="/" className="flex items-center gap-2.5 mx-auto md:mx-0 md:absolute md:left-1/2 md:-translate-x-1/2">
+          {/* Left: search icon */}
+          <button type="button" aria-label="بحث" className="p-2 text-brand-ink-2 hover:text-brand-ink transition-colors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-5 h-5">
+              <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+            </svg>
+          </button>
+
+          {/* Center: logo */}
+          <Link href="/" className="flex items-center mx-auto absolute left-1/2 -translate-x-1/2">
             {logoUrl ? (
               <Image
                 src={logoUrl}
                 alt={logoAlt}
                 width={320}
                 height={120}
-                className="h-12 sm:h-14 md:h-22 w-auto object-contain"
+                className="h-20 sm:h-22 md:h-28 w-auto object-contain"
                 priority
               />
             ) : (
-              <>
-                <span className="font-serif font-medium text-[30px] sm:text-[22px] tracking-[0.2em]">
-                  {brandName}
-                </span>
-                <span className="w-2 h-2 rounded-full bg-brand-accent inline-block" />
-              </>
+              <span className="font-serif font-medium text-[22px] tracking-[0.2em]">{brandName}</span>
             )}
           </Link>
+
+          {/* Right: user + cart */}
+          <div className="flex items-center gap-1">
+            <button type="button" aria-label="حساب" className="p-2 text-brand-ink-2 hover:text-brand-ink transition-colors">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-5 h-5">
+                <circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-7 8-7s8 3 8 7" />
+              </svg>
+            </button>
+            <a href="#order" aria-label="سلة التسوق" className="p-2 text-brand-ink-2 hover:text-brand-ink transition-colors relative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-5 h-5">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span className="absolute top-1 right-1 w-3.5 h-3.5 bg-brand-rose rounded-full text-white text-[8px] font-bold grid place-items-center">1</span>
+            </a>
+          </div>
+
         </div>
       </div>
     </nav>
   );
 }
-

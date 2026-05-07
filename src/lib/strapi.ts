@@ -128,5 +128,9 @@ export async function fetchOffers(): Promise<StrapiOffer[]> {
 export function strapiMediaUrl(url: string | undefined | null): string {
   if (!url) return "";
   if (url.startsWith("http")) return url;
+  if (!STRAPI_URL || STRAPI_URL === "http://localhost:1337") {
+    // No remote Strapi — serve from /public directly
+    return url;
+  }
   return `${STRAPI_URL}${url}`;
 }
