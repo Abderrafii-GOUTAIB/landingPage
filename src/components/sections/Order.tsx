@@ -3,42 +3,36 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
-import { strapiMediaUrl } from "@/lib/strapi";
-import type { StrapiOffer } from "@/lib/strapi-types";
 import type { OrderFormData } from "@/lib/types";
 
-interface OrderProps {
-  data?: StrapiOffer[] | null;
+interface Offer {
+  id: number;
+  title: string;
+  price: string;
+  discount: string | null;
+  isBestValue: boolean;
+  isDuo: boolean;
+  imageUrl: string;
 }
 
-const DEFAULT_OFFERS: StrapiOffer[] = [
+const OFFERS: Offer[] = [
   {
     id: 7,
-    documentId: "q1twybqo0mwz3lbdgqvvpi5y",
     title: "قطعة واحدة",
-    descAr: "قطعة واحدة من Édition 01 — مثالية للتجربة الأولى.",
     price: "349 dh",
-    originalPrice: null,
     discount: null,
-    priceExtra: null,
     isBestValue: false,
     isDuo: false,
-    image: { url: "/uploads/Screenshot_2026_04_27_at_17_45_28_08f6b03ce9.png" } as never,
-    sortOrder: 0,
+    imageUrl: "/uploads/Screenshot_2026_04_27_at_17_45_28_08f6b03ce9.png",
   },
   {
     id: 5,
-    documentId: "chtz1y74wvr8e5pym0hegnfw",
     title: "عرض قطعتين",
-    descAr: "قطعتين بسعر استثنائي — للعناية اليومية.",
     price: "549 dh",
-    originalPrice: null,
     discount: "مع خصم 22%",
-    priceExtra: null,
     isBestValue: true,
     isDuo: true,
-    image: { url: "/uploads/Screenshot_2026_04_27_at_17_44_43_905d012485.png" } as never,
-    sortOrder: 1,
+    imageUrl: "/uploads/Screenshot_2026_04_27_at_17_44_43_905d012485.png",
   },
 ];
 
@@ -60,12 +54,10 @@ const DEFAULT_COLOR = COLOR_OPTIONS[0].id;
 
 type LensType = "cosmetic" | "medical";
 
-export default function Order({ data }: Readonly<OrderProps>) {
-  const offers = data && data.length > 0 ? data : DEFAULT_OFFERS;
-
+export default function Order() {
   const [lensType, setLensType] = useState<LensType>("cosmetic");
   const [selectedId, setSelectedId] = useState<number>(
-    offers.find((o) => o.isBestValue)?.id ?? offers[0]?.id ?? 1,
+    OFFERS.find((o) => o.isBestValue)?.id ?? OFFERS[0]?.id ?? 1,
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -87,7 +79,7 @@ export default function Order({ data }: Readonly<OrderProps>) {
     setForm({ color: DEFAULT_COLOR, color2: DEFAULT_COLOR, fullName: "", phone: "", city: "", address: "", offerId: selectedId });
   }
 
-  const selectedOffer = offers.find((o) => o.id === selectedId);
+  const selectedOffer = OFFERS.find((o) => o.id === selectedId);
   const isDuo = selectedOffer?.isDuo ?? false;
 
   const MEDICAL_SURCHARGE = 100;
@@ -204,7 +196,7 @@ export default function Order({ data }: Readonly<OrderProps>) {
 
           {/* Offer cards */}
           <div className="grid grid-cols-2 gap-3 mb-5">
-            {offers.map((offer) => (
+            {OFFERS.map((offer) => (
               <StoreOfferCard
                 key={offer.id}
                 offer={offer}
@@ -315,12 +307,12 @@ function StoreOfferCard({
   onClick,
   displayPrice,
 }: Readonly<{
-  offer: StrapiOffer;
+  offer: Offer;
   active: boolean;
   onClick: () => void;
   displayPrice: string;
 }>) {
-  const imgUrl = offer.image ? strapiMediaUrl(offer.image.url) : "";
+  const imgUrl = offer.imageUrl;
 
   return (
     <button
@@ -552,8 +544,8 @@ function PinIcon() {
 }
 function WAIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0">
-      <path d="M20 3.5A11 11 0 0 0 3.6 18l-1.5 5.5 5.6-1.5A11 11 0 1 0 20 3.5zM12 20a8 8 0 0 1-4-1.1l-.3-.2-3.3.9.9-3.2-.2-.3A8 8 0 1 1 12 20zm4.5-5.8c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1c-.7-.4-1.4-.8-2-1.4-.5-.4-.9-1-1.3-1.5-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.1 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.5-.9 2.4.1 1.1.6 2.1 1.3 3 1.4 2 3.2 3.4 5.4 4.1.5.2 1 .3 1.5.3.5 0 1.1-.1 1.5-.4.5-.3.9-.8 1-1.4.1-.3.1-.6 0-.8z" />
+    <svg viewBox="0 0 32 32" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true">
+      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.428.638 4.706 1.751 6.683L2 30l7.497-1.721A13.937 13.937 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.55 11.55 0 0 1-5.89-1.613l-.422-.252-4.453 1.022 1.057-4.33-.276-.443A11.554 11.554 0 0 1 4.4 16C4.4 9.593 9.593 4.4 16 4.4S27.6 9.593 27.6 16 22.407 27.6 16 27.6zm6.338-8.664c-.347-.174-2.055-1.013-2.374-1.129-.319-.116-.551-.174-.783.174-.232.347-.899 1.129-1.101 1.36-.203.232-.405.261-.752.087-.347-.174-1.465-.54-2.79-1.72-1.031-.92-1.727-2.055-1.93-2.402-.202-.347-.022-.535.152-.708.156-.155.347-.405.521-.608.173-.202.231-.347.347-.578.115-.232.058-.435-.029-.608-.087-.174-.783-1.887-1.073-2.583-.283-.678-.57-.586-.783-.597l-.667-.012c-.232 0-.608.087-.927.434-.319.347-1.217 1.189-1.217 2.9 0 1.71 1.245 3.363 1.419 3.595.174.232 2.45 3.74 5.938 5.245.83.358 1.477.572 1.983.732.833.265 1.591.228 2.19.138.668-.1 2.055-.84 2.345-1.652.289-.812.289-1.507.202-1.652-.086-.144-.318-.231-.666-.405z" />
     </svg>
   );
 }

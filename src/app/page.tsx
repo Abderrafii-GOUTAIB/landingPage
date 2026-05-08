@@ -8,38 +8,21 @@ import Magazine from "@/components/sections/Magazine";
 import Order from "@/components/sections/Order";
 import WhatsAppFloat from "@/components/ui/WhatsAppFloat";
 import StickyBar from "@/components/ui/StickyBar";
-import {
-  fetchHero,
-  fetchSiteSettings,
-  fetchChapters,
-  fetchMagazinePhotos,
-  fetchOffers,
-} from "@/lib/strapi";
 
-export const revalidate = 60;
-
-export default async function Page() {
-  const [settings, hero, chapters, photos, offers] = await Promise.all([
-    fetchSiteSettings(),
-    fetchHero(),
-    fetchChapters(),
-    fetchMagazinePhotos(),
-    fetchOffers(),
-  ]);
-
+export default function Page() {
   return (
     <>
-      <TopBar data={settings} />
-      <Navigation data={settings} />
+      <TopBar />
+      <Navigation />
       <main className="pb-16 sm:pb-0">
-        <Hero data={hero} />
+        <Hero />
         <Marquee />
         <PullQuote />
-        <Chapters data={chapters} />
-        <Magazine data={photos} />
-        <Order data={offers} />
+        <Chapters />
+        <Magazine />
+        <Order />
       </main>
-      <WhatsAppFloat data={settings} />
+      <WhatsAppFloat />
       <StickyBar />
     </>
   );

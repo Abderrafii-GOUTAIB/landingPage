@@ -1,16 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { StrapiSiteSetting } from "@/lib/strapi-types";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 
-interface WhatsAppFloatProps {
-  data?: StrapiSiteSetting | null;
-}
-
-export default function WhatsAppFloat({ data }: Readonly<WhatsAppFloatProps>) {
-  const number = data?.whatsappNumber ?? WHATSAPP_NUMBER;
-  const href = `https://wa.me/${number}`;
+export default function WhatsAppFloat() {
+  const href = `https://wa.me/${WHATSAPP_NUMBER}`;
   const [orderVisible, setOrderVisible] = useState(false);
 
   useEffect(() => {
