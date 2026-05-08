@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 
 const PS_URL      = (process.env.PRESTASHOP_URL ?? "").replace(/\/$/, "");
 const PS_KEY      = process.env.PRESTASHOP_API_KEY ?? "";
@@ -15,11 +15,24 @@ const CARRIER_ID   = 33;
 const MA_COUNTRY_ID = Number.parseInt(process.env.PS_COUNTRY_ID ?? "152");
 
 const COMBOS: Record<string, number> = {
-  hazel:  452,
-  blue:   453,
-  grey:   454,
-  marron: 455,
-  honey:  456,
+  /* original PS combinations */
+  hazel:        452,
+  blue:         453,
+  grey:         454,
+  marron:       455,
+  honey:        456,
+  /* new PS combinations (created 2026-05-07) */
+  la_gray:      457,
+  liomet:       458,
+  morengo:      459,
+  candy_brown:  460,
+  pixie_green:  461,
+  pixie_bleu:   462,
+  spanish_gray: 463,
+  diva_green:   464,
+  nutella:      465,
+  lemon:        466,
+  pale_gray:    467,
 };
 
 function authHeader() {
@@ -156,27 +169,22 @@ export async function POST(req: Request) {
       ? `اللون 1: ${color} | اللون 2: ${color2}`
       : `اللون: ${color}`;
 
-    /* ── 1. Create real customer + address for back-office visibility ── */
-    const cleanName  = psName(fullName);
-    const spaceIdx   = cleanName.indexOf(" ");
-    const firstName  = spaceIdx > 0 ? cleanName.slice(0, spaceIdx) : cleanName;
-    const lastName   = spaceIdx > 0 ? cleanName.slice(spaceIdx + 1) : cleanName;
+    /* ── 1. Create real customer (order shows real name in back-office) ── */
+    const cleanName = psName(fullName);
+    const spaceIdx  = cleanName.indexOf(" ");
+    const firstName = spaceIdx > 0 ? cleanName.slice(0, spaceIdx) : cleanName;
+    const lastName  = spaceIdx > 0 ? cleanName.slice(spaceIdx + 1) : cleanName;
 
     let customerId = LP_CUSTOMER_ID;
-    let addressId  = LP_ADDRESS_ID;
-
     try {
       const cid = await createCustomer(firstName, lastName);
-      console.log("[checkout] createCustomer =>", cid);
-      if (cid) {
-        customerId = cid;
-        const aid = await createAddress(cid, firstName, lastName, address, city, phone);
-        console.log("[checkout] createAddress =>", aid);
-        if (aid) addressId = aid;
-      }
-    } catch (custErr) {
-      console.error("[checkout] customer/address creation failed:", custErr);
+      if (cid) customerId = cid;
+    } catch (e) {
+      console.error("[checkout] createCustomer failed:", e);
     }
+
+    /* Address created after response — LP fallback used for cart/order */
+    const addressId = LP_ADDRESS_ID;
 
     /* ── 2. Create empty cart ── */
     const emptyCartXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -273,6 +281,16 @@ export async function POST(req: Request) {
 
     const orderId = extractId(orderXmlRes);
     if (!orderId) throw new Error("Order creation failed — no ID in response");
+
+    /* Create address after response — customer already linked to order above */
+    after(async () => {
+      if (customerId === LP_CUSTOMER_ID) return;
+      try {
+        await createAddress(customerId, firstName, lastName, address, city, phone);
+      } catch (e) {
+        console.error("[checkout/after] address creation failed:", e);
+      }
+    });
 
     return NextResponse.json({ success: true, orderId });
   } catch (err) {

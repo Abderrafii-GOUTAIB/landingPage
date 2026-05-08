@@ -13,7 +13,7 @@ export default function Chapters({ data }: Readonly<ChaptersProps>) {
 
   return (
     <section id="chapters" className="bg-white py-12 px-4 sm:px-6">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl md:max-w-5xl mx-auto">
         {chapters.map((chapter, i) => (
           <div
             key={chapter.num}

@@ -1,5 +1,5 @@
-export const SITE_NAME = "Lumière";
-export const SITE_TAGLINE = "Maison de Beauté";
+export const SITE_NAME = "Liomet lenses";
+export const SITE_TAGLINE = "Liomet lenses see life differently";
 export const WHATSAPP_NUMBER = "212663742231";
 
 export const NAV_LINKS = [
@@ -33,7 +33,7 @@ export const CHAPTERS = [
     num: "03",
     title: "الأمان.",
     subtitle: "جودة طبية معتمدة",
-    desc: "عدساتنا تخضع لأعلى معايير الجودة الطبية — خالية من المواد الضارة، معتمدة للاستخدام اليومي، وتأتي معبّأة في محلول معقّم يضمن نظافتها من اللحظة الأولى.",
+    desc: "عدساتنا تخضع لأعلى معايير الجودة الطبية — خالية من المواد الضارة، معتمدة للاستخدام اليومي، وتأتي معبّأة في محلول معقّم يضمن نظافتها من اللحظة الأولى، ومرخّصة من وزارة الصحة.",
   },
 ] as const;
 

@@ -43,11 +43,17 @@ const DEFAULT_OFFERS: StrapiOffer[] = [
 ];
 
 const COLOR_OPTIONS = [
-  { id: "grey",   label: "Spanish Gray · رمادي",   hex: "#8E9BAA" },
-  { id: "marron", label: "Candy Brown · بني",       hex: "#6B3A2A" },
-  { id: "honey",  label: "Honey · عسلي",            hex: "#C49A3C" },
-  { id: "hazel",  label: "Hazel · بندقي",           hex: "#8B7355" },
-  { id: "blue",   label: "Blue · أزرق",             hex: "#5B7B9A" },
+  { id: "la_gray",      label: "La Gray",        hex: "#AAB4BC" },
+  { id: "liomet",       label: "Liomet",          hex: "#C4A882" },
+  { id: "morengo",      label: "Morengo",         hex: "#4A3728" },
+  { id: "candy_brown",  label: "Candy Brown",     hex: "#7B4B2A" },
+  { id: "pixie_green",  label: "Pixie Green",     hex: "#7AAE82" },
+  { id: "pixie_bleu",   label: "Pixie Bleu",      hex: "#6B96BE" },
+  { id: "spanish_gray", label: "Spanish Gray",    hex: "#8E9BAA" },
+  { id: "diva_green",   label: "Diva Green",      hex: "#4E7A50" },
+  { id: "nutella",      label: "Nutella",         hex: "#6B3A2A" },
+  { id: "lemon",        label: "Lemon",           hex: "#C8B84A" },
+  { id: "pale_gray",    label: "Pale Gray",       hex: "#C4CDD4" },
 ];
 
 const DEFAULT_COLOR = COLOR_OPTIONS[0].id;
@@ -84,15 +90,16 @@ export default function Order({ data }: Readonly<OrderProps>) {
   const selectedOffer = offers.find((o) => o.id === selectedId);
   const isDuo = selectedOffer?.isDuo ?? false;
 
+  const MEDICAL_SURCHARGE = 100;
+
+  function effectivePrice(raw: string): number {
+    const base = Number.parseFloat(raw.replace(/[^\d.]/g, ""));
+    return lensType === "medical" ? base + MEDICAL_SURCHARGE : base;
+  }
+
   function handleChange(field: keyof OrderFormData, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
     if (fieldErrors[field]) setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
-  }
-
-  function formatPrice(raw: string): string {
-    const num = Number.parseFloat(raw.replace(/[^\d.]/g, ""));
-    if (!num) return raw;
-    return `${num.toFixed(2)} dh`;
   }
 
   async function handleSubmit(e: { preventDefault(): void }) {
@@ -111,9 +118,7 @@ export default function Order({ data }: Readonly<OrderProps>) {
     setLoading(true);
     setError(null);
     try {
-      const priceNum = Number.parseFloat(
-        (selectedOffer?.price ?? "0").replace(/[^\d.]/g, ""),
-      );
+      const priceNum = effectivePrice(selectedOffer?.price ?? "0");
       const lensLabel = lensType === "medical" ? "طبية" : "تجميلية";
       const res = await fetch("/api/checkout", {
         method: "POST",
@@ -162,7 +167,7 @@ export default function Order({ data }: Readonly<OrderProps>) {
       )}
 
       <section id="order" className="bg-white py-10 px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl md:max-w-5xl mx-auto">
 
           {/* Lens type selector */}
           <div className="mb-6">
@@ -205,7 +210,7 @@ export default function Order({ data }: Readonly<OrderProps>) {
                 offer={offer}
                 active={selectedId === offer.id}
                 onClick={() => { setSelectedId(offer.id); setForm((p) => ({ ...p, offerId: offer.id })); }}
-                formatPrice={formatPrice}
+                displayPrice={`${effectivePrice(offer.price).toFixed(2)} dh`}
               />
             ))}
           </div>
@@ -276,11 +281,21 @@ export default function Order({ data }: Readonly<OrderProps>) {
                 disabled={loading}
                 className="w-full bg-brand-pink-mid hover:bg-brand-pink-deep text-white font-bold text-[15px] py-4 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <span className="flex items-center gap-2">
-                  <CartIcon />
-                  {loading ? "..." : "اطلبي الآن"}
-                </span>
-                <span className="text-[12px] font-normal opacity-90">توصيل مجاني اليوم 🔥</span>
+                {loading ? (
+                  <span className="flex items-center gap-2">
+                    <svg className="animate-spin w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3"/>
+                      <path className="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/>
+                    </svg>
+                    جارٍ تأكيد طلبكِ…
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    <CartIcon />
+                    اطلبي الآن
+                  </span>
+                )}
+                {!loading && <span className="text-[12px] font-normal opacity-90">توصيل مجاني اليوم 🔥</span>}
               </button>
             </div>
 
@@ -298,12 +313,12 @@ function StoreOfferCard({
   offer,
   active,
   onClick,
-  formatPrice,
+  displayPrice,
 }: Readonly<{
   offer: StrapiOffer;
   active: boolean;
   onClick: () => void;
-  formatPrice: (p: string) => string;
+  displayPrice: string;
 }>) {
   const imgUrl = offer.image ? strapiMediaUrl(offer.image.url) : "";
 
@@ -349,7 +364,7 @@ function StoreOfferCard({
 
       {/* Price */}
       <span className="font-bold text-brand-ink text-[16px] sm:text-[18px] mt-auto">
-        {formatPrice(offer.price)}
+        {displayPrice}
       </span>
     </button>
   );

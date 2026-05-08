@@ -22,11 +22,11 @@ export default function Hero({ data }: Readonly<HeroProps>) {
       </div>
 
       {/* Video 1 block */}
-      <div className="px-4 sm:px-6 mb-6">
+      <div className="px-4 sm:px-6 mb-6 md:py-8">
         <h2 className="font-bold text-brand-ink text-[clamp(20px,4vw,28px)] text-center mb-3">
           تميزي بنظرة عنوانها الرقي
         </h2>
-        <div className="w-full rounded-xl overflow-hidden max-w-3xl mx-auto h-[72vw] sm:h-[60vw] md:h-screen">
+        <div className="w-full rounded-xl overflow-hidden max-w-3xl mx-auto h-[72vw] sm:h-[60vw] md:h-[80vh]">
           <video
             autoPlay
             muted
@@ -41,11 +41,11 @@ export default function Hero({ data }: Readonly<HeroProps>) {
       </div>
 
       {/* Video 2 block */}
-      <div className="px-4 sm:px-6 mb-6">
+      <div className="px-4 sm:px-6 mb-6 md:py-8">
         <h2 className="font-bold text-brand-ink text-[clamp(20px,4vw,28px)] text-center mb-3">
           جمالك الطبيعي بلمسة سحرية
         </h2>
-        <div className="w-full rounded-xl overflow-hidden max-w-3xl mx-auto h-[72vw] sm:h-[60vw] md:h-screen">
+        <div className="w-full rounded-xl overflow-hidden max-w-3xl mx-auto h-[72vw] sm:h-[60vw] md:h-[80vh]">
           <video
             autoPlay
             muted
